@@ -2,6 +2,15 @@ import { CollectionConfig } from 'payload'
 
 export const Tasks: CollectionConfig = {
   slug: 'tasks',
+  access: {
+    read: () => true,
+    create: () => true,
+    update: () => true,
+    delete: ({ req: { user } }) => Boolean(user),
+  },
+  admin: {
+    useAsTitle: 'title',
+  },
   fields: [
     { name: 'title', type: 'text', required: true },
     {

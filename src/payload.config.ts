@@ -22,6 +22,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Tasks],
+  cors: ['http://localhost:3000', 'http://localhost:3001'],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
